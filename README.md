@@ -1,7 +1,10 @@
-# Convite de Réveillon · Família Martins
+# Convite de Ano Novo · Churrasco da Família Martins
 
-Convite interativo (React + Vite) para a virada do ano, em dourado e branco, com fogos, contagem regressiva e música, seguindo o fluxograma:
-convite → identificação da dupla → prato principal → acompanhamento → bebidas → sobremesa → avisos → agradecimento.
+Convite interativo (React + Vite) para o churrasco de Ano Novo ("churrasco sem churrasqueira": cada casal traz a sua parte pronta e a airfryer dá a esquentada), em dourado e branco, com fogos, contagem regressiva e música.
+
+Cada casal escolhe **1 carne, 1 acompanhamento e 1 sobremesa OU 1 bebida**. Nada se repete: escolheu primeiro, garantiu.
+
+Fluxo: convite → identificação da dupla → carne → acompanhamento → sobremesa ou bebida → escolha → aviso → agradecimento (com a listinha em PDF).
 
 Feito a partir do [convite de Natal](https://github.com/mardoqueugmartins/christimas-invitation): mesma estrutura, tema, cardápio e textos de Réveillon.
 
@@ -42,9 +45,9 @@ Sem o Redis conectado, a API responde erro de propósito, para nenhuma resposta 
 
 ## Personalizar
 
-- Duplas, pratos, bebidas, sobremesas, data e endereço: `src/data/options.js`.
+- Duplas, carnes (`MAIN_DISHES`), acompanhamentos (`SIDES`), sobremesas (`DESSERTS`), bebidas (`DRINKS`), data e endereço: `src/data/options.js`.
 - Fotos: `public/images/pratos/`, `public/images/frutas/` (sucos) e `public/images/bebidas/` (refrigerantes 2L), com o nome `<id>.webp`. Créditos em `public/images/CREDITOS.md`.
-  Os pratos novos de Réveillon (tender, pernil, chester, lombo, peixe assado, lentilha, arroz à grega, salada de frutas e sorvete) usam ilustrações em SVG (`<id>.svg`), feitas para este projeto. Para trocar por foto, salve `<id>.webp` e mude `art(...)` para `img(...)` em `src/data/options.js`.
+  Os itens que não tinham foto usam ilustrações em SVG (`public/images/pratos/<id>.svg`), feitas para este projeto. Para trocar por foto, salve `<id>.webp` e mude `art(...)` para `img(...)` em `src/data/options.js`.
 - Contagem regressiva: `EVENT.startsAt` (início da festa) e `EVENT.midnight` (virada), em `src/data/options.js`.
 - Data, horário e endereço: `EVENT` em `src/data/options.js` (usados no convite e no PDF da listinha).
 - Música: por padrão é uma caixinha de música sintetizada (Auld Lang Syne e Ode à Alegria, ambas de domínio público).

@@ -1,7 +1,7 @@
 // API do convite: handler Node puro (req, res), usado pelo Vite em dev, pelo server/index.js e pela função da Vercel.
 // O armazenamento vem de server/store.js (arquivo JSON ou Redis); toda escrita roda sob store.lock.
 import crypto from 'node:crypto'
-import { COUPLES, MAIN_DISHES, SIDES, JUICES, SODAS, DESSERTS } from '../src/data/options.js'
+import { COUPLES, MAIN_DISHES, SIDES, DESSERTS, DRINKS } from '../src/data/options.js'
 
 const MAX_BODY = 16 * 1024
 const MAX_TEXT = 500
@@ -81,8 +81,10 @@ export function createApiHandler({ store, adminKey }) {
     const inList = (list, v) => typeof v === 'string' && list.some((o) => o.id === v)
     switch (field) {
       case 'mainDish':
-      case 'side': {
-        const list = field === 'mainDish' ? MAIN_DISHES : SIDES
+      case 'side':
+      case 'dessert':
+      case 'drink': {
+        const list = { mainDish: MAIN_DISHES, side: SIDES, dessert: DESSERTS, drink: DRINKS }[field]
         if (!inList(list, value)) throw new HttpError(400, 'Opção inválida.')
         const takenBy = Object.entries(db.couples).find(
           ([id, c]) => id !== coupleId && c.status === 'confirmed' && c[field] === value,
@@ -91,16 +93,6 @@ export function createApiHandler({ store, adminKey }) {
           throw new HttpError(409, 'Ops! Outra dupla acabou de escolher essa opção.', { takenBy: takenBy[0] })
         }
         return value
-      }
-      case 'drink': {
-        const list = value?.type === 'suco' ? JUICES : value?.type === 'refrigerante' ? SODAS : null
-        if (!list || !inList(list, value.flavor)) throw new HttpError(400, 'Bebida inválida.')
-        return { type: value.type, flavor: value.flavor }
-      }
-      case 'dessert': {
-        if (value?.bring === false) return { bring: false, item: null }
-        if (value?.bring === true && inList(DESSERTS, value.item)) return { bring: true, item: value.item }
-        throw new HttpError(400, 'Sobremesa inválida.')
       }
       case 'palette':
         return String(value ?? '').trim().slice(0, MAX_TEXT)
@@ -138,6 +130,9 @@ export function createApiHandler({ store, adminKey }) {
         const c = getCouple(db, body.coupleId)
         requireOwner(c, body.token)
         c[body.field] = validateChoice(db, body.coupleId, body.field, body.value)
+        // Cada dupla traz sobremesa OU bebida: escolher uma apaga a outra.
+        if (body.field === 'dessert') c.drink = null
+        if (body.field === 'drink') c.dessert = null
         c.updatedAt = new Date().toISOString()
         return { state: publicState(db) }
       }),

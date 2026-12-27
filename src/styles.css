@@ -973,6 +973,51 @@ a.info:hover .link {
   color: var(--muted);
 }
 
+/* Como funciona (no convite) */
+.how {
+  margin: 4px auto 22px;
+  padding: 16px 18px;
+  max-width: 420px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--paper-2);
+  text-align: left;
+}
+
+.how-title {
+  margin: 0 0 6px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.how ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.how li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.how-note {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--night);
+}
+
 /* Contagem regressiva para a festa e para a meia-noite */
 .countdown-box {
   margin: 26px 0 4px;

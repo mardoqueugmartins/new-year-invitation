@@ -3,9 +3,6 @@ import {
   FAMILY,
   EVENT,
   COUPLES,
-  JUICES,
-  SODAS,
-  DRINK_SIZE,
   STATUS_LABEL,
   summaryRows,
 } from './data/options.js'
@@ -133,10 +130,18 @@ export function Invite({ onAccept, onDecline }) {
           {FAMILY}
         </h1>
         <p className="invite-text">
-          A nossa família convida você para virar o ano junto conosco! Uma noite de mesa farta, abraços apertados,
-          muita gratidão por tudo o que vivemos e fé no que está por vir. Sua presença vai deixar a virada ainda mais
-          especial.
+          Este ano a nossa ceia vai ser diferente: um <strong>churrasco sem churrasqueira</strong>! Cada casal traz a
+          sua parte pronta, e a airfryer daqui dá aquela esquentada na hora. Vamos começar o ano juntos!
         </p>
+        <div className="how">
+          <p className="how-title">Como funciona: cada casal escolhe</p>
+          <ul>
+            <li>1 carne</li>
+            <li>1 acompanhamento</li>
+            <li>1 sobremesa ou 1 bebida</li>
+          </ul>
+          <p className="how-note">Escolheu primeiro, garantiu! Nada se repete.</p>
+        </div>
         <blockquote className="verse">
           “Eis que faço novas todas as coisas.”
           <cite>Apocalipse 21:5</cite>
@@ -144,7 +149,7 @@ export function Invite({ onAccept, onDecline }) {
         <div className="info-row">
           <div className="info">
             <div>
-              <strong>Ceia de Réveillon</strong>
+              <strong>Churrasco de Ano Novo</strong>
               <span>
                 {EVENT.date}, às {EVENT.time}
               </span>
@@ -269,7 +274,7 @@ export function ChoiceStep({ eyebrow, title, intro, items, field, unique, couple
     const map = {}
     for (const c of couples) {
       if (c.id === me || c.status !== 'confirmed') continue
-      const v = field === 'dessert' ? (c.dessert?.bring ? c.dessert.item : null) : c[field]
+      const v = c[field]
       if (v) (map[v] ||= []).push(coupleName(c.id))
     }
     return map
@@ -299,59 +304,6 @@ export function ChoiceStep({ eyebrow, title, intro, items, field, unique, couple
           onClick={() => onConfirm(selected)}
         >
           {busy ? 'Salvando…' : selected ? `Confirmar: ${optionName(items, selected)}` : 'Escolha uma opção'}
-        </button>
-      </div>
-    </Card>
-  )
-}
-
-export function DrinkStep({ initial, busy, onConfirm, onBack }) {
-  const [type, setType] = useState(initial?.type || 'suco')
-  const [flavor, setFlavor] = useState(initial?.flavor || null)
-  const items = type === 'suco' ? JUICES : SODAS
-  const valid = items.some((i) => i.id === flavor)
-
-  const pickType = (t) => {
-    setType(t)
-    setFlavor(null)
-  }
-
-  return (
-    <Card title="O que vocês vão trazer para beber?" wide onBack={onBack}>
-      <p className="lead">
-        Suco ou refrigerante, sempre de <strong>{DRINK_SIZE}</strong>. Aqui pode repetir à vontade, sem problema nenhum!
-      </p>
-      <div className="segmented" role="tablist">
-        <button role="tab" aria-selected={type === 'suco'} className={type === 'suco' ? 'on' : ''} onClick={() => pickType('suco')}>
-          Suco
-        </button>
-        <button
-          role="tab"
-          aria-selected={type === 'refrigerante'}
-          className={type === 'refrigerante' ? 'on' : ''}
-          onClick={() => pickType('refrigerante')}
-        >
-          Refrigerante
-        </button>
-      </div>
-      <div className={gridClass(items.length)} key={type}>
-        {items.map((o) => (
-          <OptionCard
-            key={o.id}
-            option={o}
-            selected={flavor === o.id}
-            hint={type === 'suco' ? `Suco de ${DRINK_SIZE}` : `Garrafa de ${DRINK_SIZE}`}
-            onSelect={setFlavor}
-          />
-        ))}
-      </div>
-      <div className="actions sticky">
-        <button className="btn primary" disabled={!valid || busy} onClick={() => onConfirm({ type, flavor })}>
-          {busy
-            ? 'Salvando…'
-            : valid
-              ? `Confirmar: ${type === 'suco' ? 'suco de ' + optionName(items, flavor).toLowerCase() : optionName(items, flavor)} (${DRINK_SIZE})`
-              : 'Escolha um sabor'}
         </button>
       </div>
     </Card>

@@ -62,7 +62,7 @@ export async function downloadList({ coupleName, choices }) {
   doc.text(`Feliz ${EVENT.newYear}`, center, 22, { align: 'center' })
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(10)
-  doc.text('A listinha do que vocês vão levar para a nossa ceia de Réveillon', center, 32, { align: 'center' })
+  doc.text('A listinha do que vocês vão levar para o churrasco de Ano Novo', center, 32, { align: 'center' })
 
   // Dupla e informações do evento
   let y = 58
@@ -75,7 +75,7 @@ export async function downloadList({ coupleName, choices }) {
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(10)
   doc.setTextColor(...INK)
-  doc.text(`Ceia de Réveillon, ${EVENT.weekday}, ${EVENT.date} de ${EVENT.year}, às ${EVENT.time}`, center, y, {
+  doc.text(`Churrasco de Ano Novo, ${EVENT.weekday}, ${EVENT.date} de ${EVENT.year}, às ${EVENT.time}`, center, y, {
     align: 'center',
   })
   y += 5.5
@@ -120,7 +120,7 @@ export async function downloadList({ coupleName, choices }) {
   doc.setTextColor(...MUTED)
   const notes = lines(
     doc,
-    'Lembrete: tragam porções generosas, para dar na ceia de Réveillon e ainda sobrar para o almoço do dia 1º.',
+    'Lembrete: tragam tudo prontinho (a airfryer daqui dá a esquentada) e em porções generosas, para dar na virada e ainda sobrar para o almoço do dia 1º.',
     W - 2 * M,
   )
   doc.text(notes, center, y, { align: 'center', lineHeightFactor: 1.4 })

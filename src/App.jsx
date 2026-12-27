@@ -8,7 +8,6 @@ import {
   CouplePicker,
   Declined,
   ChoiceStep,
-  DrinkStep,
   Question,
   Notice,
   Thanks,
@@ -16,22 +15,21 @@ import {
 import Admin from './Admin.jsx'
 import { api, tokens } from './lib/api.js'
 import { music } from './lib/music.js'
-import { COUPLES, MAIN_DISHES, SIDES, DESSERTS } from './data/options.js'
+import { COUPLES, MAIN_DISHES, SIDES, DESSERTS, DRINKS } from './data/options.js'
 
 // Posição de cada tela na barra de progresso do fluxo de aceite.
 const PROGRESS = {
   identify: 1,
   main: 2,
   side: 3,
-  drink: 4,
-  dessert: 5,
-  'dessert-ok': 5,
+  extra: 4,
   'dessert-pick': 5,
+  'drink-pick': 5,
   portions: 6,
 }
 const TOTAL = 6
 // Telas que dependem do que as outras duplas escolheram: atualizam sozinhas.
-const LIVE = new Set(['identify', 'decline-who', 'main', 'side', 'dessert-pick'])
+const LIVE = new Set(['identify', 'decline-who', 'main', 'side', 'dessert-pick', 'drink-pick'])
 
 const EMPTY_CHOICES = { mainDish: null, side: null, drink: null, dessert: null }
 
@@ -127,11 +125,12 @@ export default function App() {
       go('declined')
     })
 
-  const save = (field, value, next) =>
+  // also: campos que o servidor zera junto (ex.: escolher sobremesa apaga a bebida).
+  const save = (field, value, next, also = {}) =>
     run(async () => {
       const { state } = await api.choose(session, field, value)
       setCouples(state.couples)
-      setChoices((c) => ({ ...c, [field]: value }))
+      setChoices((c) => ({ ...c, ...also, [field]: value }))
       if (next === 'thanks') {
         await api.choose(session, 'completed', true)
       }
@@ -205,8 +204,8 @@ export default function App() {
         <ChoiceStep
           {...common}
           key="main"
-          title="Qual prato principal vocês vão trazer?"
-          intro="Cada prato só pode ser escolhido por uma dupla. Os que já foram escolhidos aparecem bloqueados."
+          title="Qual carne vocês vão trazer?"
+          intro="Cada carne só pode ser escolhida por um casal. As que já foram escolhidas aparecem bloqueadas."
           items={MAIN_DISHES}
           field="mainDish"
           unique
@@ -226,35 +225,24 @@ export default function App() {
           field="side"
           unique
           initial={choices.side}
-          onConfirm={(v) => save('side', v, 'drink')}
+          onConfirm={(v) => save('side', v, 'extra')}
         />
       )
       break
-    case 'drink':
-      screen = <DrinkStep {...common} initial={choices.drink} onConfirm={(v) => save('drink', v, 'dessert')} />
-      break
-    case 'dessert':
+    case 'extra':
       screen = (
         <Question
           {...common}
-          title="Vocês desejam trazer uma sobremesa?"
-          yes="Sim, vamos levar!"
-          no="Dessa vez não"
+          title="Sobremesa ou bebida?"
+          yes="Vamos levar sobremesa"
+          no="Vamos levar bebida"
           onYes={() => go('dessert-pick')}
-          onNo={() => save('dessert', { bring: false }, 'dessert-ok')}
+          onNo={() => go('drink-pick')}
         >
-          <p>A sobremesa é opcional. Fiquem totalmente à vontade para escolher.</p>
-        </Question>
-      )
-      break
-    case 'dessert-ok':
-      screen = (
-        <Notice title="Sem problema nenhum!" onNext={() => go('portions')} onBack={back}>
           <p>
-            A mesa já vai estar repleta de delícias, e ninguém vai sair de lá com vontade de doce, prometemos! O mais
-            doce da noite vai ser ter vocês por perto.
+            Para fechar, cada casal traz <strong>uma sobremesa ou uma bebida</strong>. Escolham o que preferirem!
           </p>
-        </Notice>
+        </Question>
       )
       break
     case 'dessert-pick':
@@ -262,24 +250,42 @@ export default function App() {
         <ChoiceStep
           {...common}
           key="dessert"
-          title="Que delícia! Qual vai ser?"
-          intro="Escolham a sobremesa que vão trazer. Mostramos o que as outras duplas já escolheram para ajudar a variar."
+          title="Que delícia! Qual vai ser a sobremesa?"
+          intro="Cada sobremesa só pode ser escolhida por um casal. As que já foram escolhidas aparecem bloqueadas."
           items={DESSERTS}
           field="dessert"
-          initial={choices.dessert?.bring ? choices.dessert.item : null}
-          onConfirm={(v) => save('dessert', { bring: true, item: v }, 'portions')}
+          unique
+          initial={choices.dessert}
+          onConfirm={(v) => save('dessert', v, 'portions', { drink: null })}
+        />
+      )
+      break
+    case 'drink-pick':
+      screen = (
+        <ChoiceStep
+          {...common}
+          key="drink"
+          title="Qual bebida vocês vão trazer?"
+          intro="Cada bebida só pode ser escolhida por um casal. As que já foram escolhidas aparecem bloqueadas."
+          items={DRINKS}
+          field="drink"
+          unique
+          initial={choices.drink}
+          onConfirm={(v) => save('drink', v, 'portions', { dessert: null })}
         />
       )
       break
     case 'portions':
       screen = (
-        <Notice title="A festa continua em 2027" button={busy ? 'Salvando…' : 'Combinado!'} onNext={finish} onBack={back}>
+        <Notice title="Tragam prontinho!" button={busy ? 'Salvando…' : 'Combinado!'} onNext={finish} onBack={back}>
           <p>
-            Nossa celebração vai além da virada! Pedimos, com carinho, que tragam <strong>porções generosas</strong> do
-            que escolheram, para que dê para todos na <strong>ceia de Réveillon</strong> e ainda sobre para o{' '}
-            <strong>almoço do dia 1º</strong>.
+            Como é um <strong>churrasco sem churrasqueira</strong>, cada casal traz a sua parte já pronta, e a airfryer
+            daqui dá aquela esquentada na hora de servir.
           </p>
-          <p>Afinal, ano novo bom é aquele que já começa com a mesa cheia!</p>
+          <p>
+            Capriche nas <strong>porções</strong> para dar para todo mundo na virada e ainda sobrar para o{' '}
+            <strong>almoço do dia 1º</strong>!
+          </p>
         </Notice>
       )
       break

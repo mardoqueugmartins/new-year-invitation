@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from './lib/api.js'
-import { COUPLES, MAIN_DISHES, SIDES, JUICES, SODAS, DESSERTS, STATUS_LABEL } from './data/options.js'
+import { COUPLES, MAIN_DISHES, SIDES, DESSERTS, DRINKS, STATUS_LABEL } from './data/options.js'
 
 const KEY = 'reveillon:admin'
 const name = (list, id) => list.find((o) => o.id === id)?.name ?? '—'
@@ -87,11 +87,6 @@ export default function Admin() {
       <div className="admin-grid">
         {data.couples.map((c) => {
           const meta = COUPLES.find((x) => x.id === c.id)
-          const drink = c.drink
-            ? c.drink.type === 'suco'
-              ? `Suco de ${name(JUICES, c.drink.flavor)}`
-              : name(SODAS, c.drink.flavor)
-            : '—'
           return (
             <article key={c.id} className="admin-card">
               <header>
@@ -107,7 +102,7 @@ export default function Admin() {
               {c.status === 'confirmed' && (
                 <dl className="summary">
                   <div>
-                    <dt>Prato</dt>
+                    <dt>Carne</dt>
                     <dd>{name(MAIN_DISHES, c.mainDish)}</dd>
                   </div>
                   <div>
@@ -115,12 +110,8 @@ export default function Admin() {
                     <dd>{name(SIDES, c.side)}</dd>
                   </div>
                   <div>
-                    <dt>Bebida</dt>
-                    <dd>{drink}</dd>
-                  </div>
-                  <div>
-                    <dt>Sobremesa</dt>
-                    <dd>{c.dessert ? (c.dessert.bring ? name(DESSERTS, c.dessert.item) : 'Não vai trazer') : '—'}</dd>
+                    <dt>{c.drink ? 'Bebida' : 'Sobremesa'}</dt>
+                    <dd>{c.drink ? name(DRINKS, c.drink) : c.dessert ? name(DESSERTS, c.dessert) : '—'}</dd>
                   </div>
                 </dl>
               )}
