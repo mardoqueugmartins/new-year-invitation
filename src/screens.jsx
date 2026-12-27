@@ -144,6 +144,7 @@ export function Invite({ onAccept, onDecline }) {
             <li>1 sobremesa</li>
             <li>1 bebida (suco ou refrigerante de 2 litros)</li>
           </ul>
+          <p className="how-note">Carne e acompanhamento devem servir 10 pessoas, durante 2 dias.</p>
           <p className="how-note">Carne, acompanhamento e sobremesa: escolheu primeiro, garantiu!</p>
         </div>
         <blockquote className="verse">
@@ -281,7 +282,7 @@ function groupItems(items) {
   return groups
 }
 
-export function ChoiceStep({ eyebrow, title, intro, items, field, unique, couples, me, initial, busy, onConfirm, onBack }) {
+export function ChoiceStep({ eyebrow, title, intro, notice, items, field, unique, couples, me, initial, busy, onConfirm, onBack }) {
   const [selected, setSelected] = useState(initial)
   useEffect(() => setSelected(initial), [initial])
 
@@ -300,6 +301,7 @@ export function ChoiceStep({ eyebrow, title, intro, items, field, unique, couple
   return (
     <Card eyebrow={eyebrow} title={title} wide onBack={onBack}>
       <p className="lead">{intro}</p>
+      {notice && <p className="serves">{notice}</p>}
       {groupItems(items).map(([group, list]) => (
         <section key={group || 'all'} className="option-group">
           {group && <h3 className="group-title">{group}</h3>}

@@ -33,42 +33,39 @@ const soda = (id) => `/images/bebidas/${id}.webp`
 // Churrasco de Ano Novo: cada casal traz 1 carne, 1 acompanhamento, 1 sobremesa e 1 bebida.
 // Carne, acompanhamento e sobremesa não se repetem: o que uma dupla escolhe fica bloqueado para as outras.
 export const MAIN_DISHES = [
-  { id: 'cupim', name: 'Cupim assado e fatiado', group: 'Bovinas', photo: art('cupim') },
-  { id: 'maminha', name: 'Maminha assada ao molho', group: 'Bovinas', photo: art('maminha') },
-  { id: 'fraldinha', name: 'Fraldinha assada com cebola', group: 'Bovinas', photo: art('fraldinha') },
-  { id: 'picanha', name: 'Picanha em tiras acebolada', group: 'Bovinas', photo: art('picanha') },
-  { id: 'carne-sol', name: 'Carne de sol acebolada', group: 'Bovinas', photo: art('carne-sol') },
-  { id: 'bisteca', name: 'Bisteca grelhada', group: 'Suínas', photo: art('bisteca') },
-  { id: 'costelinha', name: 'Costelinha ao barbecue', group: 'Suínas', photo: art('costelinha') },
-  { id: 'panceta', name: 'Panceta crocante', group: 'Suínas', photo: art('panceta') },
-  { id: 'lombo', name: 'Lombo assado fatiado', group: 'Suínas', photo: art('lombo') },
-  { id: 'coxinha-asa', name: 'Coxinha da asa assada', group: 'Frango', photo: art('coxinha-asa') },
-  { id: 'tulipa', name: 'Tulipa temperada', group: 'Frango', photo: art('tulipa') },
-  { id: 'sobrecoxa', name: 'Sobrecoxa desossada assada', group: 'Frango', photo: art('sobrecoxa') },
-  { id: 'medalhao', name: 'Medalhão com bacon', group: 'Frango', photo: art('medalhao') },
-  { id: 'calabresa', name: 'Calabresa acebolada', group: 'Linguiças', photo: art('calabresa') },
-  { id: 'linguica-toscana', name: 'Linguiça toscana assada', group: 'Linguiças', photo: art('linguica-toscana') },
+  { id: 'calabresa', name: 'Linguiça calabresa (mista)', photo: art('calabresa') },
+  { id: 'picanha', name: 'Picanha', photo: art('picanha') },
+  { id: 'bisteca', name: 'Bisteca', photo: art('bisteca') },
+  { id: 'contrafile', name: 'Contrafilé', photo: art('contrafile') },
+  { id: 'bananinha', name: 'Bananinha', photo: art('bananinha') },
+  { id: 'coxinha-asa', name: 'Coxinha e asinha de frango', photo: art('coxinha-asa') },
+  { id: 'sobrecoxa', name: 'Sobrecoxa de frango', photo: art('sobrecoxa') },
+  { id: 'fraldinha', name: 'Fraldinha', photo: art('fraldinha') },
+  { id: 'maminha', name: 'Maminha', photo: art('maminha') },
 ]
 
 export const SIDES = [
   { id: 'arroz-passas', name: 'Arroz com passas', photo: art('arroz-passas') },
   { id: 'feijao-tropeiro', name: 'Feijão tropeiro', photo: art('feijao-tropeiro') },
-  { id: 'vinagrete', name: 'Vinagrete (tomates verdes)', photo: art('vinagrete') },
-  { id: 'farofa', name: 'Farofa de bacon', photo: art('farofa') },
+  { id: 'vinagrete', name: 'Vinagrete', photo: art('vinagrete') },
+  { id: 'farofa', name: 'Farofa', photo: art('farofa') },
   { id: 'maionese', name: 'Maionese', photo: art('maionese') },
   { id: 'pao-alho', name: 'Pão de alho', photo: art('pao-alho') },
+  { id: 'batata-palha', name: 'Batata palha', photo: art('batata-palha') },
   { id: 'queijo-coalho', name: 'Queijo coalho', photo: art('queijo-coalho') },
-  { id: 'macaxeira', name: 'Macaxeira frita', photo: art('macaxeira') },
 ]
+
+// Quantidade que cada carne e cada acompanhamento precisa render.
+export const SERVES = '10 pessoas, durante 2 dias'
 
 export const DESSERTS = [
   { id: 'panetone', name: 'Panetone', photo: art('panetone') },
-  { id: 'sorvete', name: 'Sorvete', photo: art('sorvete') },
-  { id: 'mousse-limao', name: 'Mousse de limão', photo: art('mousse-limao') },
   { id: 'mousse-maracuja', name: 'Mousse de maracujá', photo: art('mousse-maracuja') },
+  { id: 'mousse-limao', name: 'Mousse de limão', photo: art('mousse-limao') },
+  { id: 'sorvete', name: 'Sorvete', photo: art('sorvete') },
   { id: 'gelado-abacaxi', name: 'Gelado de abacaxi', photo: art('gelado-abacaxi') },
+  { id: 'bolo', name: 'Bolo com recheio e cobertura', photo: art('bolo') },
   { id: 'pudim', name: 'Pudim', photo: art('pudim') },
-  { id: 'bolo', name: 'Bolo com cobertura e recheio', photo: art('bolo') },
   { id: 'pave', name: 'Pavê', photo: art('pave') },
 ]
 

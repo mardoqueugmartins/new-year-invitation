@@ -973,6 +973,18 @@ a.info:hover .link {
   color: var(--muted);
 }
 
+/* Aviso de quantidade nas etapas de carne e acompanhamento */
+.serves {
+  margin: -6px auto 22px;
+  max-width: 460px;
+  padding: 12px 16px;
+  border-radius: var(--r);
+  background: #fbf1d9;
+  border: 1px solid #ecd9a8;
+  color: var(--ink);
+  text-align: center;
+}
+
 /* Grupos de opções (ex.: Bovinas, Suínas) */
 .option-group + .option-group {
   margin-top: 26px;

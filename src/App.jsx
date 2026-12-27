@@ -16,7 +16,7 @@ import {
 import Admin from './Admin.jsx'
 import { api, tokens } from './lib/api.js'
 import { music } from './lib/music.js'
-import { COUPLES, MAIN_DISHES, SIDES, DESSERTS } from './data/options.js'
+import { COUPLES, MAIN_DISHES, SIDES, DESSERTS, SERVES } from './data/options.js'
 
 // Posição de cada tela na barra de progresso do fluxo de aceite.
 const PROGRESS = {
@@ -208,6 +208,7 @@ export default function App() {
           intro="Cada carne só pode ser escolhida por um casal. As que já foram escolhidas aparecem bloqueadas."
           items={MAIN_DISHES}
           field="mainDish"
+          notice={<>Atenção: a quantidade deve servir <strong>{SERVES}</strong>.</>}
           unique
           initial={choices.mainDish}
           onConfirm={(v) => save('mainDish', v, 'side')}
@@ -223,6 +224,7 @@ export default function App() {
           intro="Escolham um acompanhamento para completar a mesa. Aqui também não pode repetir."
           items={SIDES}
           field="side"
+          notice={<>Atenção: a quantidade deve servir <strong>{SERVES}</strong>.</>}
           unique
           initial={choices.side}
           onConfirm={(v) => save('side', v, 'dessert-pick')}
@@ -255,8 +257,8 @@ export default function App() {
             , do jeitinho que vocês gostam de preparar.
           </p>
           <p>
-            Capriche nas <strong>porções</strong> para dar para todo mundo na virada e ainda sobrar para o{' '}
-            <strong>almoço do dia 1º</strong>!
+            Lembrem: a carne e o acompanhamento devem servir <strong>{SERVES}</strong>, para dar na virada e ainda
+            sobrar para o <strong>almoço do dia 1º</strong>!
           </p>
         </Notice>
       )

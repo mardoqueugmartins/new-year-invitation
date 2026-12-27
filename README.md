@@ -2,9 +2,9 @@
 
 Convite interativo (React + Vite) para o churrasco de Ano Novo ("churrasco sem churrasqueira": cada casal traz a sua parte pronta), em dourado e branco, com fogos, contagem regressiva e música.
 
-Cada casal escolhe **1 carne, 1 acompanhamento, 1 sobremesa e 1 bebida** (suco ou refrigerante de 2 litros). Carne, acompanhamento e sobremesa não se repetem: escolheu primeiro, garantiu. A bebida pode repetir.
+Cada casal escolhe **1 carne, 1 acompanhamento, 1 sobremesa e 1 bebida** (suco ou refrigerante de 2 litros). Carne e acompanhamento devem servir 10 pessoas, durante 2 dias (`SERVES`). Carne, acompanhamento e sobremesa não se repetem: escolheu primeiro, garantiu. A bebida pode repetir.
 
-Fluxo: convite → identificação da dupla → carne (por tipo: bovinas, suínas, frango e linguiças) → acompanhamento → sobremesa → bebida → aviso → agradecimento (com a listinha em PDF).
+Fluxo: convite → identificação da dupla → carne → acompanhamento → sobremesa → bebida → aviso → agradecimento (com a listinha em PDF).
 
 Feito a partir do [convite de Natal](https://github.com/mardoqueugmartins/christimas-invitation): mesma estrutura, tema, cardápio e textos de Réveillon.
 
@@ -45,7 +45,7 @@ Sem o Redis conectado, a API responde erro de propósito, para nenhuma resposta 
 
 ## Personalizar
 
-- Duplas, carnes (`MAIN_DISHES`, com `group`), acompanhamentos (`SIDES`), sobremesas (`DESSERTS`), sucos (`JUICES`), refrigerantes (`SODAS`), data e endereço: `src/data/options.js`.
+- Duplas, carnes (`MAIN_DISHES`), acompanhamentos (`SIDES`), sobremesas (`DESSERTS`), sucos (`JUICES`), refrigerantes (`SODAS`), data e endereço: `src/data/options.js`.
 - Fotos: `public/images/pratos/`, `public/images/frutas/` (sucos) e `public/images/bebidas/` (refrigerantes 2L), com o nome `<id>.webp`. Créditos em `public/images/CREDITOS.md`.
   Todos os pratos usam ilustrações em SVG (`public/images/pratos/<id>.svg`), feitas para este projeto. As bebidas usam as fotos de `frutas/` e `bebidas/`. Para trocar por foto, salve `<id>.webp` e mude `art(...)` para `img(...)` em `src/data/options.js`.
 - Contagem regressiva: `EVENT.startsAt` (início da festa) e `EVENT.midnight` (virada), em `src/data/options.js`.
