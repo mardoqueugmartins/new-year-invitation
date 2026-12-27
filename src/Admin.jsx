@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from './lib/api.js'
-import { COUPLES, MAIN_DISHES, SIDES, DESSERTS, DRINKS, STATUS_LABEL } from './data/options.js'
+import { COUPLES, MAIN_DISHES, SIDES, DESSERTS, STATUS_LABEL, drinkText } from './data/options.js'
 
 const KEY = 'reveillon:admin'
 const name = (list, id) => list.find((o) => o.id === id)?.name ?? '—'
@@ -110,8 +110,12 @@ export default function Admin() {
                     <dd>{name(SIDES, c.side)}</dd>
                   </div>
                   <div>
-                    <dt>{c.drink ? 'Bebida' : 'Sobremesa'}</dt>
-                    <dd>{c.drink ? name(DRINKS, c.drink) : c.dessert ? name(DESSERTS, c.dessert) : '—'}</dd>
+                    <dt>Sobremesa</dt>
+                    <dd>{name(DESSERTS, c.dessert)}</dd>
+                  </div>
+                  <div>
+                    <dt>Bebida</dt>
+                    <dd>{drinkText(c.drink) || '—'}</dd>
                   </div>
                 </dl>
               )}

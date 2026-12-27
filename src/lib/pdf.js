@@ -120,7 +120,7 @@ export async function downloadList({ coupleName, choices }) {
   doc.setTextColor(...MUTED)
   const notes = lines(
     doc,
-    'Lembrete: tragam tudo prontinho (a airfryer daqui dá a esquentada) e em porções generosas, para dar na virada e ainda sobrar para o almoço do dia 1º.',
+    'Lembrete: tragam tudo prontinho e em porções generosas, para dar na virada e ainda sobrar para o almoço do dia 1º.',
     W - 2 * M,
   )
   doc.text(notes, center, y, { align: 'center', lineHeightFactor: 1.4 })

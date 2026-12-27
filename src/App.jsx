@@ -8,6 +8,7 @@ import {
   CouplePicker,
   Declined,
   ChoiceStep,
+  DrinkStep,
   Question,
   Notice,
   Thanks,
@@ -15,21 +16,20 @@ import {
 import Admin from './Admin.jsx'
 import { api, tokens } from './lib/api.js'
 import { music } from './lib/music.js'
-import { COUPLES, MAIN_DISHES, SIDES, DESSERTS, DRINKS } from './data/options.js'
+import { COUPLES, MAIN_DISHES, SIDES, DESSERTS } from './data/options.js'
 
 // Posição de cada tela na barra de progresso do fluxo de aceite.
 const PROGRESS = {
   identify: 1,
   main: 2,
   side: 3,
-  extra: 4,
-  'dessert-pick': 5,
-  'drink-pick': 5,
+  'dessert-pick': 4,
+  drink: 5,
   portions: 6,
 }
 const TOTAL = 6
 // Telas que dependem do que as outras duplas escolheram: atualizam sozinhas.
-const LIVE = new Set(['identify', 'decline-who', 'main', 'side', 'dessert-pick', 'drink-pick'])
+const LIVE = new Set(['identify', 'decline-who', 'main', 'side', 'dessert-pick'])
 
 const EMPTY_CHOICES = { mainDish: null, side: null, drink: null, dessert: null }
 
@@ -225,24 +225,8 @@ export default function App() {
           field="side"
           unique
           initial={choices.side}
-          onConfirm={(v) => save('side', v, 'extra')}
+          onConfirm={(v) => save('side', v, 'dessert-pick')}
         />
-      )
-      break
-    case 'extra':
-      screen = (
-        <Question
-          {...common}
-          title="Sobremesa ou bebida?"
-          yes="Vamos levar sobremesa"
-          no="Vamos levar bebida"
-          onYes={() => go('dessert-pick')}
-          onNo={() => go('drink-pick')}
-        >
-          <p>
-            Para fechar, cada casal traz <strong>uma sobremesa ou uma bebida</strong>. Escolham o que preferirem!
-          </p>
-        </Question>
       )
       break
     case 'dessert-pick':
@@ -250,37 +234,25 @@ export default function App() {
         <ChoiceStep
           {...common}
           key="dessert"
-          title="Que delícia! Qual vai ser a sobremesa?"
+          title="E qual vai ser a sobremesa?"
           intro="Cada sobremesa só pode ser escolhida por um casal. As que já foram escolhidas aparecem bloqueadas."
           items={DESSERTS}
           field="dessert"
           unique
           initial={choices.dessert}
-          onConfirm={(v) => save('dessert', v, 'portions', { drink: null })}
+          onConfirm={(v) => save('dessert', v, 'drink')}
         />
       )
       break
-    case 'drink-pick':
-      screen = (
-        <ChoiceStep
-          {...common}
-          key="drink"
-          title="Qual bebida vocês vão trazer?"
-          intro="Cada bebida só pode ser escolhida por um casal. As que já foram escolhidas aparecem bloqueadas."
-          items={DRINKS}
-          field="drink"
-          unique
-          initial={choices.drink}
-          onConfirm={(v) => save('drink', v, 'portions', { dessert: null })}
-        />
-      )
+    case 'drink':
+      screen = <DrinkStep {...common} initial={choices.drink} onConfirm={(v) => save('drink', v, 'portions')} />
       break
     case 'portions':
       screen = (
         <Notice title="Tragam prontinho!" button={busy ? 'Salvando…' : 'Combinado!'} onNext={finish} onBack={back}>
           <p>
-            Como é um <strong>churrasco sem churrasqueira</strong>, cada casal traz a sua parte já pronta, e a airfryer
-            daqui dá aquela esquentada na hora de servir.
+            Como é um <strong>churrasco sem churrasqueira</strong>, cada casal traz a sua parte <strong>já pronta</strong>
+            , do jeitinho que vocês gostam de preparar.
           </p>
           <p>
             Capriche nas <strong>porções</strong> para dar para todo mundo na virada e ainda sobrar para o{' '}

@@ -973,6 +973,20 @@ a.info:hover .link {
   color: var(--muted);
 }
 
+/* Grupos de opções (ex.: Bovinas, Suínas) */
+.option-group + .option-group {
+  margin-top: 26px;
+}
+
+.group-title {
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--night);
+  text-align: center;
+}
+
 /* Como funciona (no convite) */
 .how {
   margin: 4px auto 22px;

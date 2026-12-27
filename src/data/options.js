@@ -25,65 +25,73 @@ export const COUPLES = [
   { id: 'mardoqueu-karina', name: 'Mardoqueu & Karina', photo: '/images/duplas/mardoqueu-karina.webp' },
 ]
 
-const img = (id) => `/images/pratos/${id}.webp`
-// Itens que não tinham foto: ilustrações em SVG feitas para o convite.
+// Todos os pratos usam ilustrações em SVG feitas para o convite (public/images/pratos/<id>.svg).
 const art = (id) => `/images/pratos/${id}.svg`
 const fruit = (id) => `/images/frutas/${id}.webp`
 const soda = (id) => `/images/bebidas/${id}.webp`
 
-// Churrasco sem churrasqueira: cada casal traz 1 carne, 1 acompanhamento e 1 sobremesa OU 1 bebida.
-// Nada se repete: o que uma dupla escolhe fica bloqueado para as outras.
+// Churrasco de Ano Novo: cada casal traz 1 carne, 1 acompanhamento, 1 sobremesa e 1 bebida.
+// Carne, acompanhamento e sobremesa não se repetem: o que uma dupla escolhe fica bloqueado para as outras.
 export const MAIN_DISHES = [
-  { id: 'picanha', name: 'Picanha em tiras', photo: art('picanha') },
-  { id: 'contrafile', name: 'Contrafilé acebolado', photo: art('contrafile') },
-  { id: 'maminha', name: 'Maminha assada', photo: art('maminha') },
-  { id: 'fraldinha', name: 'Fraldinha temperada', photo: art('fraldinha') },
-  { id: 'costelinha', name: 'Costelinha suína ao barbecue', photo: art('costelinha') },
-  { id: 'linguica-toscana', name: 'Linguiça toscana', photo: art('linguica-toscana') },
-  { id: 'calabresa', name: 'Calabresa acebolada', photo: img('calabresa') },
-  { id: 'coxinha-asa', name: 'Coxinha da asa temperada', photo: art('coxinha-asa') },
-  { id: 'medalhao', name: 'Medalhão de frango com bacon', photo: art('medalhao') },
-  { id: 'espetinho', name: 'Espetinho misto (carne, frango e legumes)', photo: art('espetinho') },
+  { id: 'cupim', name: 'Cupim assado e fatiado', group: 'Bovinas', photo: art('cupim') },
+  { id: 'maminha', name: 'Maminha assada ao molho', group: 'Bovinas', photo: art('maminha') },
+  { id: 'fraldinha', name: 'Fraldinha assada com cebola', group: 'Bovinas', photo: art('fraldinha') },
+  { id: 'picanha', name: 'Picanha em tiras acebolada', group: 'Bovinas', photo: art('picanha') },
+  { id: 'carne-sol', name: 'Carne de sol acebolada', group: 'Bovinas', photo: art('carne-sol') },
+  { id: 'bisteca', name: 'Bisteca grelhada', group: 'Suínas', photo: art('bisteca') },
+  { id: 'costelinha', name: 'Costelinha ao barbecue', group: 'Suínas', photo: art('costelinha') },
+  { id: 'panceta', name: 'Panceta crocante', group: 'Suínas', photo: art('panceta') },
+  { id: 'lombo', name: 'Lombo assado fatiado', group: 'Suínas', photo: art('lombo') },
+  { id: 'coxinha-asa', name: 'Coxinha da asa assada', group: 'Frango', photo: art('coxinha-asa') },
+  { id: 'tulipa', name: 'Tulipa temperada', group: 'Frango', photo: art('tulipa') },
+  { id: 'sobrecoxa', name: 'Sobrecoxa desossada assada', group: 'Frango', photo: art('sobrecoxa') },
+  { id: 'medalhao', name: 'Medalhão com bacon', group: 'Frango', photo: art('medalhao') },
+  { id: 'calabresa', name: 'Calabresa acebolada', group: 'Linguiças', photo: art('calabresa') },
+  { id: 'linguica-toscana', name: 'Linguiça toscana assada', group: 'Linguiças', photo: art('linguica-toscana') },
 ]
 
 export const SIDES = [
-  { id: 'arroz-branco', name: 'Arroz branco', photo: art('arroz-branco') },
-  { id: 'arroz-grega', name: 'Arroz à grega', photo: art('arroz-grega') },
-  { id: 'feijao-tropeiro', name: 'Feijão tropeiro', photo: img('feijao-tropeiro') },
-  { id: 'farofa', name: 'Farofa com bacon', photo: img('farofa') },
-  { id: 'vinagrete', name: 'Vinagrete', photo: art('vinagrete') },
-  { id: 'maionese', name: 'Salada de maionese', photo: img('maionese') },
+  { id: 'arroz-passas', name: 'Arroz com passas', photo: art('arroz-passas') },
+  { id: 'feijao-tropeiro', name: 'Feijão tropeiro', photo: art('feijao-tropeiro') },
+  { id: 'vinagrete', name: 'Vinagrete (tomates verdes)', photo: art('vinagrete') },
+  { id: 'farofa', name: 'Farofa de bacon', photo: art('farofa') },
+  { id: 'maionese', name: 'Maionese', photo: art('maionese') },
   { id: 'pao-alho', name: 'Pão de alho', photo: art('pao-alho') },
   { id: 'queijo-coalho', name: 'Queijo coalho', photo: art('queijo-coalho') },
-  { id: 'macaxeira', name: 'Macaxeira cozida ou frita', photo: art('macaxeira') },
-  { id: 'salpicao', name: 'Salpicão de frango', photo: img('salpicao') },
+  { id: 'macaxeira', name: 'Macaxeira frita', photo: art('macaxeira') },
 ]
 
 export const DESSERTS = [
+  { id: 'panetone', name: 'Panetone', photo: art('panetone') },
   { id: 'sorvete', name: 'Sorvete', photo: art('sorvete') },
-  { id: 'mousse', name: 'Mousse de maracujá', photo: img('mousse') },
-  { id: 'mousse-chocolate', name: 'Mousse de chocolate', photo: art('mousse-chocolate') },
   { id: 'mousse-limao', name: 'Mousse de limão', photo: art('mousse-limao') },
-  { id: 'delicia-abacaxi', name: 'Gelado de abacaxi', photo: img('delicia-abacaxi') },
-  { id: 'pave', name: 'Pavê de chocolate', photo: img('pave') },
-  { id: 'pudim', name: 'Pudim de leite', photo: img('pudim') },
-  { id: 'torta-limao', name: 'Torta de limão', photo: art('torta-limao') },
-  { id: 'banoffee', name: 'Banoffee', photo: art('banoffee') },
-  { id: 'salada-frutas', name: 'Salada de frutas', photo: art('salada-frutas') },
+  { id: 'mousse-maracuja', name: 'Mousse de maracujá', photo: art('mousse-maracuja') },
+  { id: 'gelado-abacaxi', name: 'Gelado de abacaxi', photo: art('gelado-abacaxi') },
+  { id: 'pudim', name: 'Pudim', photo: art('pudim') },
+  { id: 'bolo', name: 'Bolo com cobertura e recheio', photo: art('bolo') },
+  { id: 'pave', name: 'Pavê', photo: art('pave') },
 ]
 
-export const DRINKS = [
-  { id: 'coca-cola', name: 'Coca-Cola', photo: soda('coca-cola') },
-  { id: 'guarana', name: 'Guaraná', photo: soda('guarana-antarctica') },
-  { id: 'refri-laranja', name: 'Refrigerante de laranja', photo: soda('fanta-laranja') },
-  { id: 'refri-uva', name: 'Refrigerante de uva', photo: art('refri-uva') },
-  { id: 'refri-zero', name: 'Refrigerante zero', photo: art('refri-zero') },
-  { id: 'suco-laranja', name: 'Suco de laranja', photo: fruit('laranja') },
-  { id: 'suco-maracuja', name: 'Suco de maracujá', photo: fruit('maracuja') },
-  { id: 'suco-abacaxi', name: 'Suco de abacaxi com hortelã', photo: fruit('abacaxi') },
-  { id: 'suco-uva', name: 'Suco de uva', photo: fruit('uva') },
-  { id: 'suco-caja', name: 'Suco de cajá', photo: art('suco-caja') },
+// Bebidas: suco ou refrigerante, sempre de 2 litros. Aqui pode repetir.
+export const JUICES = [
+  { id: 'uva', name: 'Uva', photo: fruit('uva') },
+  { id: 'abacaxi', name: 'Abacaxi', photo: fruit('abacaxi') },
+  { id: 'limao', name: 'Limão', photo: fruit('limao') },
+  { id: 'laranja', name: 'Laranja', photo: fruit('laranja') },
+  { id: 'maracuja', name: 'Maracujá', photo: fruit('maracuja') },
+  { id: 'caju', name: 'Caju', photo: fruit('caju') },
+  { id: 'acerola', name: 'Acerola', photo: fruit('acerola') },
+  { id: 'goiaba', name: 'Goiaba', photo: fruit('goiaba') },
 ]
+
+export const SODAS = [
+  { id: 'coca-cola', name: 'Coca-Cola', photo: soda('coca-cola') },
+  { id: 'pepsi', name: 'Pepsi', photo: soda('pepsi') },
+  { id: 'fanta-laranja', name: 'Fanta Laranja', photo: soda('fanta-laranja') },
+  { id: 'guarana-antarctica', name: 'Guaraná Antarctica', photo: soda('guarana-antarctica') },
+]
+
+export const DRINK_SIZE = '2 litros'
 
 export const STATUS_LABEL = {
   pending: 'Aguardando aceitação',
@@ -93,12 +101,19 @@ export const STATUS_LABEL = {
 
 const nameOf = (list, id) => list.find((o) => o.id === id)?.name ?? id
 
+export function drinkText(drink) {
+  if (!drink) return null
+  return drink.type === 'suco'
+    ? `Suco de ${nameOf(JUICES, drink.flavor).toLowerCase()} (${DRINK_SIZE})`
+    : `${nameOf(SODAS, drink.flavor)} (${DRINK_SIZE})`
+}
+
 // Linhas do resumo "o que vamos levar", usadas na tela final e no PDF.
 export function summaryRows(choices) {
   return [
     choices.mainDish && ['Carne', nameOf(MAIN_DISHES, choices.mainDish)],
     choices.side && ['Acompanhamento', nameOf(SIDES, choices.side)],
     choices.dessert && ['Sobremesa', nameOf(DESSERTS, choices.dessert)],
-    choices.drink && ['Bebida', nameOf(DRINKS, choices.drink)],
+    choices.drink && ['Bebida', drinkText(choices.drink)],
   ].filter(Boolean)
 }

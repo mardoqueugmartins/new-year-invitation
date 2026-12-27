@@ -5,6 +5,9 @@ import {
   COUPLES,
   STATUS_LABEL,
   summaryRows,
+  JUICES,
+  SODAS,
+  DRINK_SIZE,
 } from './data/options.js'
 import { downloadList } from './lib/pdf.js'
 
@@ -131,16 +134,17 @@ export function Invite({ onAccept, onDecline }) {
         </h1>
         <p className="invite-text">
           Este ano a nossa ceia vai ser diferente: um <strong>churrasco sem churrasqueira</strong>! Cada casal traz a
-          sua parte pronta, e a airfryer daqui dá aquela esquentada na hora. Vamos começar o ano juntos!
+          sua parte prontinha para a gente começar o ano juntos, com a mesa cheia.
         </p>
         <div className="how">
           <p className="how-title">Como funciona: cada casal escolhe</p>
           <ul>
             <li>1 carne</li>
             <li>1 acompanhamento</li>
-            <li>1 sobremesa ou 1 bebida</li>
+            <li>1 sobremesa</li>
+            <li>1 bebida (suco ou refrigerante de 2 litros)</li>
           </ul>
-          <p className="how-note">Escolheu primeiro, garantiu! Nada se repete.</p>
+          <p className="how-note">Carne, acompanhamento e sobremesa: escolheu primeiro, garantiu!</p>
         </div>
         <blockquote className="verse">
           “Eis que faço novas todas as coisas.”
@@ -266,6 +270,17 @@ function OptionCard({ option, selected, takenBy, hint, onSelect }) {
 }
 
 // Passo de escolha com fotos. unique=true bloqueia o que outra dupla já pegou.
+// Separa as opções por grupo (ex.: Bovinas, Suínas), mantendo a ordem do cardápio.
+function groupItems(items) {
+  const groups = []
+  for (const o of items) {
+    const last = groups[groups.length - 1]
+    if (last && last[0] === (o.group || null)) last[1].push(o)
+    else groups.push([o.group || null, [o]])
+  }
+  return groups
+}
+
 export function ChoiceStep({ eyebrow, title, intro, items, field, unique, couples, me, initial, busy, onConfirm, onBack }) {
   const [selected, setSelected] = useState(initial)
   useEffect(() => setSelected(initial), [initial])
@@ -285,18 +300,23 @@ export function ChoiceStep({ eyebrow, title, intro, items, field, unique, couple
   return (
     <Card eyebrow={eyebrow} title={title} wide onBack={onBack}>
       <p className="lead">{intro}</p>
-      <div className={gridClass(items.length)}>
-        {items.map((o) => (
-          <OptionCard
-            key={o.id}
-            option={o}
-            selected={selected === o.id}
-            takenBy={unique ? owners[o.id]?.join(', ') : null}
-            hint={!unique && owners[o.id] ? `Também vem de ${owners[o.id].join(', ')}` : null}
-            onSelect={setSelected}
-          />
-        ))}
-      </div>
+      {groupItems(items).map(([group, list]) => (
+        <section key={group || 'all'} className="option-group">
+          {group && <h3 className="group-title">{group}</h3>}
+          <div className={gridClass(list.length)}>
+            {list.map((o) => (
+              <OptionCard
+                key={o.id}
+                option={o}
+                selected={selected === o.id}
+                takenBy={unique ? owners[o.id]?.join(', ') : null}
+                hint={!unique && owners[o.id] ? `Também vem de ${owners[o.id].join(', ')}` : null}
+                onSelect={setSelected}
+              />
+            ))}
+          </div>
+        </section>
+      ))}
       <div className="actions sticky">
         <button
           className="btn primary"
@@ -304,6 +324,59 @@ export function ChoiceStep({ eyebrow, title, intro, items, field, unique, couple
           onClick={() => onConfirm(selected)}
         >
           {busy ? 'Salvando…' : selected ? `Confirmar: ${optionName(items, selected)}` : 'Escolha uma opção'}
+        </button>
+      </div>
+    </Card>
+  )
+}
+
+export function DrinkStep({ initial, busy, onConfirm, onBack }) {
+  const [type, setType] = useState(initial?.type || 'suco')
+  const [flavor, setFlavor] = useState(initial?.flavor || null)
+  const items = type === 'suco' ? JUICES : SODAS
+  const valid = items.some((i) => i.id === flavor)
+
+  const pickType = (t) => {
+    setType(t)
+    setFlavor(null)
+  }
+
+  return (
+    <Card title="O que vocês vão trazer para beber?" wide onBack={onBack}>
+      <p className="lead">
+        Suco ou refrigerante, sempre de <strong>{DRINK_SIZE}</strong>. Aqui pode repetir à vontade, sem problema nenhum!
+      </p>
+      <div className="segmented" role="tablist">
+        <button role="tab" aria-selected={type === 'suco'} className={type === 'suco' ? 'on' : ''} onClick={() => pickType('suco')}>
+          Suco
+        </button>
+        <button
+          role="tab"
+          aria-selected={type === 'refrigerante'}
+          className={type === 'refrigerante' ? 'on' : ''}
+          onClick={() => pickType('refrigerante')}
+        >
+          Refrigerante
+        </button>
+      </div>
+      <div className={gridClass(items.length)} key={type}>
+        {items.map((o) => (
+          <OptionCard
+            key={o.id}
+            option={o}
+            selected={flavor === o.id}
+            hint={type === 'suco' ? `Suco de ${DRINK_SIZE}` : `Garrafa de ${DRINK_SIZE}`}
+            onSelect={setFlavor}
+          />
+        ))}
+      </div>
+      <div className="actions sticky">
+        <button className="btn primary" disabled={!valid || busy} onClick={() => onConfirm({ type, flavor })}>
+          {busy
+            ? 'Salvando…'
+            : valid
+              ? `Confirmar: ${type === 'suco' ? 'suco de ' + optionName(items, flavor).toLowerCase() : optionName(items, flavor)} (${DRINK_SIZE})`
+              : 'Escolha um sabor'}
         </button>
       </div>
     </Card>
