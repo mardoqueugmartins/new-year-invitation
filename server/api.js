@@ -219,6 +219,10 @@ export function createApiHandler({ store, adminKey }) {
     } catch (err) {
       if (err instanceof HttpError) return send(err.status, { error: err.message, ...err.extra })
       console.error(err)
+      // Erro de configuração (ex.: banco não conectado): mostra o motivo para quem está publicando.
+      if (err?.name === 'ConfigError' || err?.constructor?.name === 'ConfigError') {
+        return send(503, { error: err.message })
+      }
       send(500, { error: 'Erro no servidor. Tente novamente.' })
     }
   }

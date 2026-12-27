@@ -62,14 +62,28 @@ export async function createRedisStore({ url, token, key = 'convite-reveillon:db
   }
 }
 
+// Acha a variável do Upstash mesmo com prefixo (ex.: STORAGE_KV_REST_API_URL), como a Vercel
+// cria quando o banco é conectado com um "custom prefix".
+function findEnv(env, names) {
+  for (const n of names) if (env[n]) return env[n]
+  const key = Object.keys(env).find((k) => names.some((n) => k.endsWith(`_${n}`)) && env[k])
+  return key ? env[key] : undefined
+}
+
+export class ConfigError extends Error {
+  name = 'ConfigError'
+}
+
 // Usa Redis quando as variáveis do Upstash existem (Vercel); senão, o arquivo local.
-export async function createStore({ dataFile }) {
-  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN
+export async function createStore({ dataFile, env = process.env }) {
+  const url = findEnv(env, ['UPSTASH_REDIS_REST_URL', 'KV_REST_API_URL'])
+  const token = findEnv(env, ['UPSTASH_REDIS_REST_TOKEN', 'KV_REST_API_TOKEN'])
   if (url && token) return createRedisStore({ url, token })
-  if (process.env.VERCEL) {
+  if (env.VERCEL) {
     // Na Vercel o disco é temporário: sem Redis as respostas se perderiam.
-    throw new Error('Banco não configurado: conecte o Upstash Redis ao projeto na Vercel.')
+    throw new ConfigError(
+      'Banco não configurado: conecte o Upstash Redis ao projeto na Vercel (Storage) e faça um Redeploy.',
+    )
   }
   return createFileStore(dataFile)
 }
